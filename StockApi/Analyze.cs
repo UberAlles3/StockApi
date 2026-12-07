@@ -418,7 +418,7 @@ namespace StockApi
             decimal yearMonthlyGain = (((price3Months - priceYear) / priceYear) / 9) * 100;  //  ((Price Today - Price year ago) / Price year ago) / 9 months
             decimal threeMonthsMonthlyGain = (((priceToday - price3Months) / price3Months) / 3 * 100);
 
-            output.AppendLine($"----- Price trend -----");
+            output.AppendLine($"----- Price Trend -----");
             output.AppendLine($"Price year ago:         {priceYear.ToString("0.00").PadLeft(6)}");
             output.AppendLine($"Price 3 months ago:     {price3Months.ToString("0.00").PadLeft(6)}");
             output.AppendLine($"Price today:            {priceToday.ToString("0.00").PadLeft(6)}");

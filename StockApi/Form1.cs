@@ -650,13 +650,7 @@ namespace StockApi
             form.Show();
         }
 
-        private void btnPriceTrendData_Click(object sender, EventArgs e)
-        {
-
-
-
-
-        }
+ 
 
         // TODO take out
         //private async void btnGetAllHistory_Click(object sender, EventArgs e)

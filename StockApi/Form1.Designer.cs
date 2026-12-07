@@ -141,7 +141,6 @@ namespace StockApi
             this.lblMetricBuySell = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.btn5YearChart = new System.Windows.Forms.Button();
-            this.btnPriceTrendData = new System.Windows.Forms.Button();
             this.btnMetricChart = new System.Windows.Forms.Button();
             this.txtAnalysisOutput = new System.Windows.Forms.TextBox();
             this.btnGetMetricTrend = new System.Windows.Forms.Button();
@@ -1519,7 +1518,6 @@ namespace StockApi
             this.panel2.Controls.Add(this.lblMetricBuySell);
             this.panel2.Controls.Add(this.label14);
             this.panel2.Controls.Add(this.btn5YearChart);
-            this.panel2.Controls.Add(this.btnPriceTrendData);
             this.panel2.Controls.Add(this.lbl52WeekHigh);
             this.panel2.Controls.Add(this.lbl52WeekLow);
             this.panel2.Controls.Add(this.label63);
@@ -1574,23 +1572,12 @@ namespace StockApi
             this.btn5YearChart.UseVisualStyleBackColor = true;
             this.btn5YearChart.Click += new System.EventHandler(this.btn5YearChart_Click);
             // 
-            // btnPriceTrendData
-            // 
-            this.btnPriceTrendData.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnPriceTrendData.Location = new System.Drawing.Point(19, 603);
-            this.btnPriceTrendData.Name = "btnPriceTrendData";
-            this.btnPriceTrendData.Size = new System.Drawing.Size(115, 24);
-            this.btnPriceTrendData.TabIndex = 58;
-            this.btnPriceTrendData.Text = "Price Trend Data";
-            this.btnPriceTrendData.UseVisualStyleBackColor = true;
-            this.btnPriceTrendData.Click += new System.EventHandler(this.btnPriceTrendData_Click);
-            // 
             // btnMetricChart
             // 
             this.btnMetricChart.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnMetricChart.Location = new System.Drawing.Point(257, 603);
+            this.btnMetricChart.Location = new System.Drawing.Point(213, 592);
             this.btnMetricChart.Name = "btnMetricChart";
-            this.btnMetricChart.Size = new System.Drawing.Size(113, 24);
+            this.btnMetricChart.Size = new System.Drawing.Size(130, 24);
             this.btnMetricChart.TabIndex = 51;
             this.btnMetricChart.Text = "Metric Chart";
             this.btnMetricChart.UseVisualStyleBackColor = true;
@@ -1613,9 +1600,9 @@ namespace StockApi
             // btnGetMetricTrend
             // 
             this.btnGetMetricTrend.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnGetMetricTrend.Location = new System.Drawing.Point(145, 603);
+            this.btnGetMetricTrend.Location = new System.Drawing.Point(48, 592);
             this.btnGetMetricTrend.Name = "btnGetMetricTrend";
-            this.btnGetMetricTrend.Size = new System.Drawing.Size(102, 24);
+            this.btnGetMetricTrend.Size = new System.Drawing.Size(130, 24);
             this.btnGetMetricTrend.TabIndex = 50;
             this.btnGetMetricTrend.Text = "Metric Data";
             this.btnGetMetricTrend.UseVisualStyleBackColor = true;
@@ -2936,7 +2923,6 @@ namespace StockApi
         private System.Windows.Forms.Button btnJointTrades;
         private System.Windows.Forms.ToolStripMenuItem jointToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem jointOffHighsToolStripMenuItem;
-        private System.Windows.Forms.Button btnPriceTrendData;
         private System.Windows.Forms.ToolStripMenuItem cashFlowToolStripMenuItem;
         private System.Windows.Forms.Label lblMetricBuySell;
         private System.Windows.Forms.Label label14;
