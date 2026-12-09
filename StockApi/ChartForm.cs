@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Windows.Forms;
+using System.Net.Http;
+using System.IO;
+using System.Drawing;
 
 namespace StockApi
 {
@@ -94,8 +97,33 @@ namespace StockApi
             this.Width = 1000;
             this.Height = 560;
 
-            pictureBox1.Load(Url);
-            // }
+            // pictureBox1.Load(Url);
+            LoadImageFromUrl(Url, pictureBox1);
+        }
+
+        public async void LoadImageFromUrl(string url, PictureBox pictureBox)
+        {
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    // Spoof a standard browser User-Agent header to bypass the 403 block
+                    client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
+
+                    // Download the image as a byte array or stream
+                    byte[] imageBytes = await client.GetByteArrayAsync(url);
+
+                    using (System.IO.MemoryStream ms = new MemoryStream(imageBytes))
+                    {
+                        // Assign the image to your PictureBox
+                        pictureBox.Image = Image.FromStream(ms);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading image: {ex.Message}");
+            }
         }
     }
 }
