@@ -262,14 +262,14 @@ namespace StockApi
                 // only add first and last metric
                 if (comboBox1.SelectedIndex < 3 || first.UpdateDate.AddMonths(4) > DateTime.Now) // 1 month or 3 months or not enough history
                 {
-                    if (r.FinalMetric > first.FinalMetric * 1.05 || r.FinalMetric < first.FinalMetric * .96)
+                    if (r.FinalMetric > first.FinalMetric * 1.06 || r.FinalMetric < first.FinalMetric * .95)
                     {
                         bigMover = true;
                     }
                 }
                 else
                 {
-                    if (r.FinalMetric > first.FinalMetric * 1.08 || r.FinalMetric < first.FinalMetric * .93)
+                    if (r.FinalMetric > first.FinalMetric * 1.10 || r.FinalMetric < first.FinalMetric * .91)
                     {
                         bigMover = true;
                     }
