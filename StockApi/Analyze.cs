@@ -354,10 +354,14 @@ namespace StockApi
             //metric = metric * BuySellMetric;
 
             // Adjust movement with the stocks volatility
-            movementPercent += 1;
             decimal volatilityMetric = 1;
             if(stockDownloads.stockSummary.VolatilityString.NumericValue < .9M || stockDownloads.stockSummary.VolatilityString.NumericValue > 1.1M )
             {
+                if(stockDownloads.stockSummary.VolatilityString.NumericValue < .4M)
+                {
+                    stockDownloads.stockSummary.VolatilityString.NumericValue = .4M;
+                }
+                
                 volatilityMetric = (decimal)AdjustMetric((double)stockDownloads.stockSummary.VolatilityString.NumericValue, -6D) - .01M;
                 output.AppendLine($"Volatility Metric = {volatilityMetric.ToString(".00")}");
                 movementPercent *= volatilityMetric; // Applying volatility
@@ -376,6 +380,7 @@ namespace StockApi
             //decimal upperMovementMultiplier = ((100M + MovementPercent) / 100M);         // if movement is 20% will assign 1.2
 
             // Calculate future buy or sells based on how much it moves and what our target movement is. 
+            movementPercent += 1;
             decimal buyPrice = (decimal)lastTrade.Price / movementPercent;
             decimal sellPrice = (decimal)lastTrade.Price * movementPercent;
 
