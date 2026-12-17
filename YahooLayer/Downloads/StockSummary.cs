@@ -93,7 +93,9 @@ namespace YahooLayer
 
                 // Price
                 searchTerm = SearchTerms.Find(x => x.Name == "Price").Term;
-                PriceString.StringValue = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 1);
+                string tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
+                tempPrice = tempPrice.Trim();
+                PriceString.StringValue = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
 
                 // EPS
                 searchTerm = SearchTerms.Find(x => x.Name == "EPS").Term;
