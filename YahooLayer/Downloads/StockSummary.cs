@@ -92,10 +92,28 @@ namespace YahooLayer
                 Debug.WriteLine("GetStockSummary()");
 
                 // Price
+                string tempPrice;
                 searchTerm = SearchTerms.Find(x => x.Name == "Price").Term;
-                string tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
-                PriceString.StringValue = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
+                if(searchTerm != "")
+                {
+                    //string tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
+                    //PriceString.StringValue = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
+                }
+                else
+                {
+                    // Bid
+                    searchTerm = SearchTerms.Find(x => x.Name == "BidPrice").Term;
+                    tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
+                    tempPrice = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
+                    decimal bidPrice = Convert.ToDecimal(tempPrice);
+                    //Ask
+                    searchTerm = SearchTerms.Find(x => x.Name == "AskPrice").Term;
+                    tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
+                    tempPrice = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
+                    decimal askPrice = Convert.ToDecimal(tempPrice);
 
+                    PriceString.NumericValue = (askPrice + bidPrice) / 2;
+                }
                 // EPS
                 searchTerm = SearchTerms.Find(x => x.Name == "EPS").Term;
                 EarningsPerShareString.StringValue = GetValueFromHtmlBySearchTerm(_html, searchTerm, "--", 4);
