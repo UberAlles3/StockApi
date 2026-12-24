@@ -32,6 +32,7 @@ namespace StockApi
             dataGridView2.DefaultCellStyle.BackColor = Color.Black;
             dataGridView2.DefaultCellStyle.SelectionBackColor = Color.Black;
             dataGridView2.Columns[0].HeaderText = "Date";
+            dataGridView2.Columns[0].DefaultCellStyle.Format = "MM/dd/yyyy";
             dataGridView2.Columns[1].Visible = false;
             dataGridView2.Columns[2].HeaderText = "Buy/Sell";
             dataGridView2.Columns[2].Width = 60;
