@@ -41,6 +41,7 @@ namespace StockApi
         public decimal EndCashMetric = 1M;
         public decimal FinalCashFlowMetric;
         public decimal ValuationMetric = 1M;
+        public decimal MorningStarMetric = 1M;
         public decimal FinalMetric = 0;
 
         public decimal AnalyzeStockData(StockDownloads stockDownloads)
@@ -199,10 +200,27 @@ namespace StockApi
             if (stockDownloads.stockStatistics.CalculatedPEString.NumericValue > 0 && stockDownloads.stockStatistics.CalculatedPEString.NumericValue < (decimal)stockDownloads.stockSummary.AverageSectorPE * .6M) // Under valued
                 ValuationMetric = 1.025M;
 
+            //////////////////////////////////////////
+            ///   Morning Star Rating
+            ExcelPosition excelPosition = ExcelManager.PositionList.Where(x => x.Symbol == stockDownloads.stockSummary.Ticker).FirstOrDefault();
+            if(excelPosition != null)
+            {
+                if (excelPosition.MorningStar == 1)
+                    MorningStarMetric = .97M;
+                if (excelPosition.MorningStar == 2)
+                    MorningStarMetric = .99M;
+                if (excelPosition.MorningStar == 3)
+                    MorningStarMetric = 1M;
+                if (excelPosition.MorningStar == 4)
+                    MorningStarMetric = 1.01M;
+                if (excelPosition.MorningStar == 5)
+                    MorningStarMetric = 1.03M;
+            }
+
             //// Calculate total metric
             FinalMetric = PriceTrendMetric * EarningsPerShareMetric * ((TargetPriceMetric + PriceBookMetric) / 2) *
                     DividendMetric * ProfitMarginMetric * RevenueMetric * ((ProfitMetric + BasicEpsMetric) / 2) *
-                    CashDebtMetric * ValuationMetric * FinalCashFlowMetric * PegRatioMetric;
+                    CashDebtMetric * ValuationMetric * FinalCashFlowMetric * PegRatioMetric * MorningStarMetric;
 
             FinalMetric = Decimal.Round(FinalMetric, 3);
 
@@ -226,6 +244,7 @@ namespace StockApi
             sqlMetric.TargetPrice = (double)TargetPriceMetric;
             sqlMetric.UpdateDate = DateTime.Now;
             sqlMetric.Valuation = (double)ValuationMetric;
+            sqlMetric.MorningStar = (double)MorningStarMetric;
             sqlMetric.Year = DateTime.Now.Year;
 
             SqlCrudOperations _finacialStatement = new SqlCrudOperations();
@@ -565,7 +584,8 @@ namespace StockApi
             output.AppendLine($"Free Cash Flow         {FreeCashFlowMetric.ToString("0.000").Replace("0.", " .")}");
             output.AppendLine($"End Cash Metric        {EndCashMetric.ToString("0.000").Replace("0.", " .")}");
             output.AppendLine($"Final Cash Flow Metric {FinalCashFlowMetric.ToString("0.000").Replace("0.", " .")}");
-            output.AppendLine($"Valuation              {ValuationMetric.ToString("0.000").Replace("0.", " .")}");
+            output.AppendLine($"Valuation Metric       {ValuationMetric.ToString("0.000").Replace("0.", " .")}");
+            output.AppendLine($"Morning Star Rating    {MorningStarMetric.ToString("0.000").Replace("0.", " .")}");
             output.AppendLine($"----------------------------------------------------");
 
             string totalMetricString = $"Total Metric           {FinalMetric.ToString(".000").Replace("0.", " .")}";

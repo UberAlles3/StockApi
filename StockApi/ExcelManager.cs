@@ -102,7 +102,7 @@ namespace StockApi
 
                 if (_positionsDataTable == null)
                 {
-                    _positionsDataTable = (new ExcelManager()).ImportExcelSheet(_excelFilePath, 0, 0, 36);
+                    _positionsDataTable = (new ExcelManager()).ImportExcelSheet(_excelFilePath, 0, 0, 37);
 
                     _positionsDataTable.AsEnumerable()
                         .Where(row => row.Field<string>(ExcelManager.PositionSymbolColumn).Contains("*")  // Symbol
@@ -115,7 +115,7 @@ namespace StockApi
 
                     // old way // _positionsDataTable = _positionsDataTable.AsEnumerable().Where(x => x[(int)PC.Ticker].ToString().Trim() != "" && !x[(int)PC.Ticker].ToString().Contains("*") && x[(int)PC.QuantityHeld].ToString().Trim() != "" && x[(int)PC.QuantityHeld].ToString().Trim() != "0").CopyToDataTable();
 
-                    _positionList = (new ExcelManager()).GetPositionsListFromPositionsTable(_excelFilePath, "balancesandpositions", 34);
+                    _positionList = (new ExcelManager()).GetPositionsListFromPositionsTable(_excelFilePath, "balancesandpositions", 35);
                     _watchPositionList = _positionList.Where(x => x.Quantity == 0 && x.SellQuantity > 0).ToList();
                     _positionList = _positionList.Where(x => x.Quantity > 0 || (x.Quantity == 0 && x.BuyQuantity == 0)).ToList();
                 }
@@ -403,7 +403,7 @@ namespace StockApi
                             var item = new ExcelPosition();
                             for (int i = 0; i < columnCount; i++)
                             {
-                                if (i > 18 && i < 30)
+                                if (i > 18 && i < 30 && i != 34)
                                     continue;
 
                                 if (columnNames[i] != null)
@@ -627,6 +627,7 @@ namespace StockApi
         public double PastYearHigh { get; set; }
         public double PastYearLow { get; set; }
         public double TotalMetric { get; set; }
+        public double MorningStar { get; set; }
         public override string ToString()
         {
             return $"Symbol: {Symbol}, Quantity: {Quantity}";

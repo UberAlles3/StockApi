@@ -46,6 +46,8 @@ namespace SqlLayer.SQL_Models
 
         public double FinalMetric { get; set; }
 
+        public double MorningStar { get; set; }
+
         public DateTime UpdateDate { get; set; }
 
         public override string ToString()
