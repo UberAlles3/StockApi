@@ -1,4 +1,6 @@
-﻿using System;
+﻿using SqlLayer;
+using SqlLayer.SQL_Models;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -164,10 +166,12 @@ namespace StockApi
         {
             StockHistory stockHistory = new StockHistory();
             List<PerformanceItem> performanceList = new List<PerformanceItem>();
+            SqlCrudOperations sqlCrudOperations = new SqlCrudOperations();
+            SqlMetric metric;
 
             // Get liquidations for this last year
             //List<ExcelTrade> tickerTrades = tradeList.Where(x => x.BuySell == "Sell" && x.QuantityHeld == 0).OrderByDescending(x => x.TradeDate).Skip(3).ToList();
-            List<ExcelTrade> tickerTrades = tradeList.Where(x => x.BuySell == "Sell" && x.QuantityHeld == 0 && x.TradeDate > DateTime.Now.AddYears(-1)).OrderByDescending(x => x.TradeDate).Skip(0).ToList();
+            List<ExcelTrade> tickerTrades = tradeList.Where(x => x.BuySell == "Sell" && x.QuantityHeld == 0 && x.TradeDate > DateTime.Now.AddMonths(-18)).OrderByDescending(x => x.TradeDate).Skip(0).ToList();
             tickerTrades = tickerTrades.OrderBy(x => x.TradeDate).ToList();
 
             //IEnumerable<DataRow> tickerTrades = tradesDataTable.AsEnumerable().Where(x => x[(int)TC.BuySell].ToString() == "Sell" && x[(int)TC.TradeDate].ToString().Trim() != "" && Convert.ToDateTime(x[(int)TC.TradeDate]) > DateTime.Now.AddYears(-1) && x[(int)TC.QuantityHeld].ToString().Trim() == "0").Skip(5);
@@ -183,6 +187,12 @@ namespace StockApi
                 var count = positionList.Where(x => x.Symbol == ticker).Count();
 
                 if (count > 0)
+                    continue;
+
+                // Don't report on bad metric stocks
+                metric = sqlCrudOperations.GetMetricList(DateTime.Now.AddYears(-1), ticker).OrderBy(x => x.Year).ThenBy(x => x.Month).LastOrDefault();
+                
+                if (metric != null && metric.FinalMetric < .99)
                     continue;
 
                 // Get current price for sold stock, some stock can get delisted
