@@ -16,6 +16,7 @@ namespace StockApi
             Quantity,
             TradePrice,
             CurrentPrice,
+            Percentage,
             Profit,
             TotalProfit,
             DowLevel,
@@ -57,6 +58,10 @@ namespace StockApi
             dataGridView2.Columns[(int)GridColumns.CurrentPrice].Width = 75;
             dataGridView2.Columns[(int)GridColumns.CurrentPrice].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridView2.Columns[(int)GridColumns.CurrentPrice].DefaultCellStyle.Format = "N2";
+            // Percentage
+            dataGridView2.Columns[(int)GridColumns.Percentage].Width = 75;
+            dataGridView2.Columns[(int)GridColumns.Percentage].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridView2.Columns[(int)GridColumns.Percentage].DefaultCellStyle.Format = "0%";
             // Profit
             dataGridView2.Columns[(int)GridColumns.Profit].Width = 75;
             dataGridView2.Columns[(int)GridColumns.Profit].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -100,6 +105,14 @@ namespace StockApi
                 if (pi.SoldAndBought)
                 {
                     dataGridView2.Rows[i].Cells[(int)GridColumns.CurrentPrice].Style.ForeColor = Color.LightYellow;
+                }
+                if (pi.Percentage > .08)
+                {
+                    dataGridView2.Rows[i].Cells[(int)GridColumns.Percentage].Style.ForeColor = Color.LightGreen;
+                }
+                if (pi.Percentage < -.08)
+                {
+                    dataGridView2.Rows[i].Cells[(int)GridColumns.Percentage].Style.ForeColor = Color.LightPink;
                 }
                 if (pi.TotalProfit > Math.Abs(totProfit) / 12)
                 {

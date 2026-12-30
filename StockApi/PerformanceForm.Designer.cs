@@ -48,6 +48,7 @@ namespace StockApi
             this.label6 = new System.Windows.Forms.Label();
             this.lblWorth = new System.Windows.Forms.Label();
             this.lblColorExplanation = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.SuspendLayout();
             // 
@@ -82,7 +83,7 @@ namespace StockApi
             this.dataGridView2.RowHeadersVisible = false;
             this.dataGridView2.RowTemplate.Height = 25;
             this.dataGridView2.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.dataGridView2.Size = new System.Drawing.Size(570, 641);
+            this.dataGridView2.Size = new System.Drawing.Size(644, 641);
             this.dataGridView2.TabIndex = 44;
             // 
             // label42
@@ -99,7 +100,7 @@ namespace StockApi
             // 
             this.label41.BackColor = System.Drawing.Color.Transparent;
             this.label41.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.label41.Location = new System.Drawing.Point(392, 12);
+            this.label41.Location = new System.Drawing.Point(460, 10);
             this.label41.Name = "label41";
             this.label41.Size = new System.Drawing.Size(52, 21);
             this.label41.TabIndex = 48;
@@ -139,7 +140,7 @@ namespace StockApi
             // 
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.label2.Location = new System.Drawing.Point(444, 11);
+            this.label2.Location = new System.Drawing.Point(512, 9);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(67, 21);
             this.label2.TabIndex = 53;
@@ -181,7 +182,7 @@ namespace StockApi
             // 
             this.label5.BackColor = System.Drawing.Color.Transparent;
             this.label5.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.label5.Location = new System.Drawing.Point(612, 33);
+            this.label5.Location = new System.Drawing.Point(672, 33);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(74, 21);
             this.label5.TabIndex = 57;
@@ -191,7 +192,7 @@ namespace StockApi
             // 
             this.lblDowGain.BackColor = System.Drawing.Color.Transparent;
             this.lblDowGain.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.lblDowGain.Location = new System.Drawing.Point(702, 33);
+            this.lblDowGain.Location = new System.Drawing.Point(762, 33);
             this.lblDowGain.Name = "lblDowGain";
             this.lblDowGain.Size = new System.Drawing.Size(74, 21);
             this.lblDowGain.TabIndex = 58;
@@ -202,7 +203,7 @@ namespace StockApi
             // 
             this.lblPortfolioGain.BackColor = System.Drawing.Color.Transparent;
             this.lblPortfolioGain.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.lblPortfolioGain.Location = new System.Drawing.Point(702, 54);
+            this.lblPortfolioGain.Location = new System.Drawing.Point(762, 54);
             this.lblPortfolioGain.Name = "lblPortfolioGain";
             this.lblPortfolioGain.Size = new System.Drawing.Size(74, 21);
             this.lblPortfolioGain.TabIndex = 60;
@@ -213,7 +214,7 @@ namespace StockApi
             // 
             this.label7.BackColor = System.Drawing.Color.Transparent;
             this.label7.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.label7.Location = new System.Drawing.Point(612, 54);
+            this.label7.Location = new System.Drawing.Point(672, 54);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(84, 21);
             this.label7.TabIndex = 59;
@@ -223,7 +224,7 @@ namespace StockApi
             // 
             this.label6.BackColor = System.Drawing.Color.Transparent;
             this.label6.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.label6.Location = new System.Drawing.Point(535, 11);
+            this.label6.Location = new System.Drawing.Point(603, 9);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(44, 21);
             this.label6.TabIndex = 61;
@@ -244,18 +245,29 @@ namespace StockApi
             // 
             this.lblColorExplanation.BackColor = System.Drawing.Color.Transparent;
             this.lblColorExplanation.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.lblColorExplanation.Location = new System.Drawing.Point(612, 147);
+            this.lblColorExplanation.Location = new System.Drawing.Point(672, 147);
             this.lblColorExplanation.Name = "lblColorExplanation";
             this.lblColorExplanation.Size = new System.Drawing.Size(133, 46);
             this.lblColorExplanation.TabIndex = 64;
             this.lblColorExplanation.Text = "Yellow color means that the stock was bought and then sold off.";
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.label4.Location = new System.Drawing.Point(378, 9);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(73, 22);
+            this.label4.TabIndex = 65;
+            this.label4.Text = "Percentage";
             // 
             // PerformanceForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.ClientSize = new System.Drawing.Size(799, 718);
+            this.ClientSize = new System.Drawing.Size(849, 718);
+            this.Controls.Add(this.label4);
             this.Controls.Add(this.lblColorExplanation);
             this.Controls.Add(this.lblWorth);
             this.Controls.Add(this.label6);
@@ -300,5 +312,6 @@ namespace StockApi
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label lblWorth;
         private System.Windows.Forms.Label lblColorExplanation;
+        private System.Windows.Forms.Label label4;
     }
 }

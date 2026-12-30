@@ -62,6 +62,9 @@ namespace StockApi
                 double currentPrice = 0;
                 currentPrice = position.Price;
 
+                double percentage = 1;
+                percentage = (1 - (position.BuyPrice / position.Price));
+
                 // See if there was a later sell off and eliminate it
                 buyAndSold = false;
                 if (position.BuySell == "Sell")
@@ -87,6 +90,7 @@ namespace StockApi
                     Quantity = (int)position.BuyQuantity,
                     TradePrice = position.BuyPrice,
                     CurrentPrice = currentPrice,
+                    Percentage = percentage,
                     Profit = profit,
                     TotalProfit = position.BuyQuantity * profit,
                     DowLevel = dowLevel,
@@ -133,6 +137,9 @@ namespace StockApi
                 double currentPrice = 0;
                 currentPrice = position.Price;
 
+                double percentage = 1;
+                percentage = (1 - (position.Price / position.SellPrice));
+
                 // See if there was a later buyback and eliminate it
                 soldAndBought = false;
                 if (position.BuySell == "Buy")
@@ -150,6 +157,7 @@ namespace StockApi
                     Quantity = (int)position.SellQuantity,
                     TradePrice = position.SellPrice,
                     CurrentPrice = currentPrice,
+                    Percentage = percentage,
                     Profit = profit,
                     TotalProfit = position.SellQuantity * profit,
                     DowLevel = 0,
@@ -220,6 +228,9 @@ namespace StockApi
                 // profit/ loss   
                 double profit = soldPrice - (double)currentPrice;
 
+                double percentage = 1;
+                percentage = 1 - ((double)currentPrice / soldPrice);
+
                 PerformanceItem pi = new PerformanceItem()
                 {
                     TradeDate = trade.TradeDate,
@@ -227,6 +238,7 @@ namespace StockApi
                     Quantity = quantity,
                     TradePrice = soldPrice,
                     CurrentPrice = (double)currentPrice,
+                    Percentage = percentage,
                     Profit = profit,
                     TotalProfit = quantity * profit,
                     DowLevel = 0
@@ -255,6 +267,7 @@ namespace StockApi
         public int Quantity { get; set; }
         public double TradePrice { get; set; }
         public double CurrentPrice { get; set; }
+        public double Percentage { get; set; }
         public double Profit { get; set; }
         public double TotalProfit { get; set; }
         public int DowLevel { get; set; }

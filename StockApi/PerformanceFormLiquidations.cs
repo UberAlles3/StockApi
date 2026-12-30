@@ -41,7 +41,7 @@ namespace StockApi
             dataGridView2.Columns[2].Width = 60;
             dataGridView2.Columns[2].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridView2.Columns[2].DefaultCellStyle.Format = "#####";
-            // Bought Price
+            // Sold Price
             dataGridView2.Columns[3].Width = 75;
             dataGridView2.Columns[3].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridView2.Columns[3].DefaultCellStyle.Format = "N2";
@@ -49,19 +49,23 @@ namespace StockApi
             dataGridView2.Columns[4].Width = 75;
             dataGridView2.Columns[4].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridView2.Columns[4].DefaultCellStyle.Format = "N2";
-            // Profit
+            // Percentage
             dataGridView2.Columns[5].Width = 75;
             dataGridView2.Columns[5].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridView2.Columns[5].DefaultCellStyle.Format = "N2";
-            // Total Profit
+            dataGridView2.Columns[5].DefaultCellStyle.Format = "0%";
+            // Profit
             dataGridView2.Columns[6].Width = 75;
             dataGridView2.Columns[6].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridView2.Columns[6].DefaultCellStyle.Format = "N2";
+            // Total Profit
+            dataGridView2.Columns[7].Width = 75;
+            dataGridView2.Columns[7].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridView2.Columns[7].DefaultCellStyle.Format = "N2";
             // DOW
-            dataGridView2.Columns[7].Width = 0;
-            dataGridView2.Columns[7].Visible = false;
             dataGridView2.Columns[8].Width = 0;
             dataGridView2.Columns[8].Visible = false;
+            dataGridView2.Columns[9].Width = 0;
+            dataGridView2.Columns[9].Visible = false;
 
             dataGridView2.Refresh();
 
@@ -91,15 +95,23 @@ namespace StockApi
                 {
                     dataGridView2.Rows[i].Cells[4].Style.ForeColor = Color.LightYellow;
                 }
-                if (pi.TotalProfit > Math.Abs(totProfit) / 12)
+                if (pi.Percentage > .08)
                 {
                     dataGridView2.Rows[i].Cells[5].Style.ForeColor = Color.LightGreen;
+                }
+                if (pi.Percentage < -.08)
+                {
+                    dataGridView2.Rows[i].Cells[5].Style.ForeColor = Color.LightPink;
+                }
+                if (pi.TotalProfit > Math.Abs(totProfit) / 12)
+                {
                     dataGridView2.Rows[i].Cells[6].Style.ForeColor = Color.LightGreen;
+                    dataGridView2.Rows[i].Cells[7].Style.ForeColor = Color.LightGreen;
                 }
                 if (pi.TotalProfit < 0)
                 {
-                    dataGridView2.Rows[i].Cells[5].Style.ForeColor = Color.LightPink;
                     dataGridView2.Rows[i].Cells[6].Style.ForeColor = Color.LightPink;
+                    dataGridView2.Rows[i].Cells[7].Style.ForeColor = Color.LightPink;
                 }
                 i++;
             }
