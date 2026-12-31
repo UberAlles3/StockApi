@@ -105,14 +105,23 @@ namespace YahooLayer
                     searchTerm = SearchTerms.Find(x => x.Name == "BidPrice").Term;
                     tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
                     tempPrice = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
-                    decimal bidPrice = Convert.ToDecimal(tempPrice);
-                    //Ask
-                    searchTerm = SearchTerms.Find(x => x.Name == "AskPrice").Term;
-                    tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
-                    tempPrice = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
-                    decimal askPrice = Convert.ToDecimal(tempPrice);
+                    if(tempPrice != "")
+                    {
+                        decimal bidPrice = Convert.ToDecimal(tempPrice);
+                        //Ask
+                        searchTerm = SearchTerms.Find(x => x.Name == "AskPrice").Term;
+                        tempPrice = GetValueFromHtmlBySearchTerm(_html, searchTerm, YahooFinanceBase.NotApplicable, 3);
+                        tempPrice = (" " + tempPrice + " ")._BetweenFirstLast(" ", "x").Trim();
+                        decimal askPrice = Convert.ToDecimal(tempPrice);
 
-                    PriceString.NumericValue = (askPrice + bidPrice) / 2;
+                        PriceString.NumericValue = (askPrice + bidPrice) / 2;
+                    }
+                    else
+                    {
+                        StockHistory stockHistory = new StockHistory();
+                        PriceString.NumericValue = await stockHistory.GetTodaysPrice(ticker);
+                    }
+
                 }
                 // EPS
                 searchTerm = SearchTerms.Find(x => x.Name == "EPS").Term;
